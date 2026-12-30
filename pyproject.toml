@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minicpmo55-stepaudio2-npu"
+version = "2.0.2.post1"
+description = "Unofficial Huawei Ascend NPU (torch_npu) port of causal StepAudio2 Token2wav for MiniCPM-o 5.5 on vLLM-Omni"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+# 保持依赖为空，避免覆盖昇腾环境中的 torch / torch_npu / vllm / transformers
+dependencies = []
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["stepaudio2*"]
+
+[tool.setuptools.package-data]
+stepaudio2 = ["**/*.yaml", "**/*.yml", "**/*.json", "**/*.txt"]
